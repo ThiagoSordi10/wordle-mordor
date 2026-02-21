@@ -1,0 +1,59 @@
+.row {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.tile {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  min-height: 52px;
+  border: 2px solid var(--border-tile, #3a3a3c);
+  background: var(--bg-tile, #121213);
+  color: var(--text-tile, #fff);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tile.interactive {
+  cursor: pointer;
+}
+
+.tile.interactive:hover {
+  transform: scale(1.02);
+}
+
+.tile.interactive:active {
+  transform: scale(0.98);
+}
+
+/* Cinza: letra não está na palavra */
+.tile.absent {
+  background: var(--absent, #3a3a3c);
+  border-color: var(--absent, #3a3a3c);
+  color: #fff;
+}
+
+/* Amarelo: letra na palavra, posição errada */
+.tile.present {
+  background: var(--present, #b59f3b);
+  border-color: var(--present, #b59f3b);
+  color: #fff;
+}
+
+/* Verde: posição correta */
+.tile.correct {
+  background: var(--correct, #538d4e);
+  border-color: var(--correct, #538d4e);
+  color: #fff;
+}

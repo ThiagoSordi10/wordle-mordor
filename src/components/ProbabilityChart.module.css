@@ -1,0 +1,27 @@
+.wrapper {
+  background: var(--panel-bg, #1a1a1b);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.title {
+  font-size: 1rem;
+  margin: 0 0 0.75rem 0;
+  color: var(--text-secondary, #d7dadc);
+}
+
+.guessName {
+  font-weight: 700;
+  color: var(--present, #b59f3b);
+}
+
+.placeholder {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
