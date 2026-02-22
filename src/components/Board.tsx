@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Pattern, TileState } from '../core/types';
 import { normalizeWord } from '../core/normalize';
+import { toPattern } from '../core/pattern';
 import { Row } from './Row';
 import styles from './Board.module.css';
 
@@ -28,7 +29,7 @@ export function Board({ onConfirm, disabled }: BoardProps) {
     setPattern((prev) => {
       const next = [...prev] as TileState[];
       next[index] = NEXT_STATE[next[index]];
-      return next as unknown as Pattern;
+      return toPattern(next);
     });
   };
 

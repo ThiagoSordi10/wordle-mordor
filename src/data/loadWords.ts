@@ -15,8 +15,11 @@ export async function loadWordList(url: string = '/palavras.json'): Promise<Word
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Falha ao carregar palavras: ${res.status}`);
   const data = await res.json();
-  const raw = (data.words ?? data) as string[];
-  const words = raw
+  const raw = data.words ?? data;
+  if (!Array.isArray(raw)) {
+    throw new Error('Invalid word list: expected an array of words');
+  }
+  const words = (raw as string[])
     .map(normalizeWord)
     .filter(isValidWordForm);
   const unique = [...new Set(words)];

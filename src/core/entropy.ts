@@ -1,5 +1,5 @@
 import { getPattern, formatPattern } from './pattern';
-import type { WeightedWord } from './types';
+import type { GuessSuggestion, WeightedWord } from './types';
 
 /**
  * Informação (em bits) de um evento com probabilidade p: I = -log2(p).
@@ -55,8 +55,8 @@ export function getBestGuesses(
   weightedCandidates: readonly WeightedWord[],
   guessPool: readonly WeightedWord[],
   topN: number
-): { word: string; expectedInformation: number; patternCount: number }[] {
-  const results: { word: string; expectedInformation: number; patternCount: number }[] = [];
+): GuessSuggestion[] {
+  const results: GuessSuggestion[] = [];
 
   for (const { word } of guessPool) {
     const { distribution, expectedInformation } = getPatternDistribution(word, weightedCandidates);

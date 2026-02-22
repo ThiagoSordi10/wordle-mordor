@@ -70,7 +70,7 @@ function App() {
 
         <section className={styles.history}>
           {guessHistory.map((g, i) => (
-            <Row key={`${g.word}-${i}`} word={g.word} pattern={g.pattern} />
+            <Row key={`${i}-${g.word}-${g.pattern.join('')}`} word={g.word} pattern={g.pattern} />
           ))}
         </section>
 

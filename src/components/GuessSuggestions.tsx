@@ -1,13 +1,8 @@
+import type { GuessSuggestion } from '../core/types';
 import styles from './GuessSuggestions.module.css';
 
-interface Suggestion {
-  word: string;
-  expectedInformation: number;
-  patternCount: number;
-}
-
 interface GuessSuggestionsProps {
-  suggestions: Suggestion[];
+  suggestions: GuessSuggestion[];
   selectedWord: string | null;
   onSelect: (word: string) => void;
   disabled?: boolean;

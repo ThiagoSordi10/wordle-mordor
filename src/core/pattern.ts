@@ -2,6 +2,11 @@ import type { Pattern, TileState, Word } from './types';
 
 const WORD_LENGTH = 5;
 
+/** Casts a 5-element TileState array to Pattern (for TypeScript). */
+export function toPattern(arr: TileState[]): Pattern {
+  return arr as unknown as Pattern;
+}
+
 /**
  * Gera o padrão de cores que o jogo retornaria se a palavra secreta fosse `answer`
  * e o jogador chutasse `guess`.
@@ -34,7 +39,7 @@ export function getPattern(guess: Word, answer: Word): Pattern {
     }
   }
 
-  return pattern as unknown as Pattern;
+  return toPattern(pattern);
 }
 
 /**
@@ -51,7 +56,7 @@ export function parsePatternString(s: string): Pattern | null {
     else if (c === 'X') out.push('absent');
     else return null;
   }
-  return out as unknown as Pattern;
+  return toPattern(out);
 }
 
 /**

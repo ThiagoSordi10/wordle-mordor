@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { filterCandidates } from '../core/filter';
 import { getPatternDistribution, getBestGuesses } from '../core/entropy';
-import type { GuessResult, Pattern, WeightedWord } from '../core/types';
+import type { GuessResult, GuessSuggestion, Pattern, WeightedWord } from '../core/types';
 
 export interface UseSolverState {
   /** Candidatas atuais (após filtrar por histórico) */
@@ -9,7 +9,7 @@ export interface UseSolverState {
   /** Histórico de chutes com padrões */
   guessHistory: GuessResult[];
   /** Melhores próximos chutes (por entropia) */
-  suggestions: { word: string; expectedInformation: number; patternCount: number }[];
+  suggestions: GuessSuggestion[];
   /** Distribuição do chute selecionado (para gráfico) */
   selectedGuessDistribution: Map<string, { probability: number; count: number }> | null;
   /** Palavra do chute cuja distribuição está sendo exibida */
@@ -86,7 +86,7 @@ export function useSolver(wordListUrl: string = '/palavras.json') {
     candidates,
     guessHistory,
     suggestions,
-    selectedGuessDistribution: selectedGuessDistribution ?? null,
+    selectedGuessDistribution,
     selectedGuessWord,
     loading,
     error,
